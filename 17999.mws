@@ -1,0 +1,29 @@
+{VERSION 6 0 "IBM INTEL NT" "6.0" }
+{USTYLETAB {CSTYLE "Maple Input" -1 0 "Courier" 0 1 255 0 0 1 0 1 0 0 
+1 0 0 0 0 1 }{CSTYLE "2D Math" -1 2 "Times" 0 1 0 0 0 0 0 0 2 0 0 0 0 
+0 0 1 }{CSTYLE "2D Output" 2 20 "" 0 1 0 0 255 1 0 0 0 0 0 0 0 0 0 1 }
+{PSTYLE "Normal" -1 0 1 {CSTYLE "" -1 -1 "" 0 1 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 }0 0 0 -1 -1 -1 0 0 0 0 0 0 -1 0 }{PSTYLE "Maple Output" 0 11 1 
+{CSTYLE "" -1 -1 "" 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 }3 3 0 -1 -1 -1 0 
+0 0 0 0 0 -1 0 }}
+{SECT 0 {EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 1099 "restart:\n\nN := 1
+7999:\n\nS := Array(0..N, fill=0):\nu3 := Array(0..N+1, fill=0):\nu5 :
+= Array(0..N+2, fill=0):\nb := Array(0..N+1, fill=0):\nc := Array(0..N
+, fill=0):\n\n# Compute t_2(n)\nfor u from 0 while u*(u+1) <= 2*N do\n
+    t := u*(u+1)/2;\n    for v from 0 while v*(v+1) <= 2*(N-t) do\n   \+
+     j := t+v*(v+1)/2;\n        S[j] := S[j]+1;\n    end do;\nend do:
+\n\n# Compute S(n)\nfor n from 2 to N do\n    S[n] := S[n]+S[n-2];\nen
+d do:\n\n# Compute u_3(m)\nfor r from 0 to N+1 do\n    for m from r by
+ 2*r+3 to N+1 do\n        u3[m] := u3[m]+1;\n    end do;\nend do:\n\n#
+ Compute u_5(m)=d(m)\nfor r from 0 to N+2 do\n    for m from r by 2*r+
+5 to N+2 do\n        u5[m] := u5[m]+1;\n    end do;\nend do:\n\n# Comp
+ute b(m)\nb[0] := u3[0]:\n\nfor m from 1 to N+1 do\n    b[m] := u3[m]-
+b[m-1];\nend do:\n\n# Compute c(m)\nc[0] := u5[0]:\n\nfor m from 1 to \+
+N do\n    c[m] := u5[m]-c[m-1];\nend do:\n\n# Compute D'(2,3,n)\nD23 :
+= Array(0..N, fill=0):\nneg := []:\n\nfor n from 0 to N do\n    D23[n]
+ := n+3-b[n+1]-c[n]-u5[n+2]-S[n];\n    if D23[n] < 0 then\n        neg
+ := [op(neg), [n,D23[n]]];\n    end if;\nend do:\n\nprint(neg);\nevalb
+(neg = [[10,-1],[22,-1]]);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#7$7$\"#5
+!\"\"7$\"#AF&" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#%%trueG" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 0 "" }}}}{MARK "1 0 0" 0 }{VIEWOPTS 1 
+1 0 1 1 1803 1 1 1 1 }{PAGENUMBERS 0 1 2 33 1 1 }
