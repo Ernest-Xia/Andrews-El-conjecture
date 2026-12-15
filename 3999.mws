@@ -1,0 +1,23 @@
+{VERSION 6 0 "IBM INTEL NT" "6.0" }
+{USTYLETAB {CSTYLE "Maple Input" -1 0 "Courier" 0 1 255 0 0 1 0 1 0 0 
+1 0 0 0 0 1 }{CSTYLE "2D Math" -1 2 "Times" 0 1 0 0 0 0 0 0 2 0 0 0 0 
+0 0 1 }{CSTYLE "2D Output" 2 20 "" 0 1 0 0 255 1 0 0 0 0 0 0 0 0 0 1 }
+{PSTYLE "Normal" -1 0 1 {CSTYLE "" -1 -1 "" 0 1 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 }0 0 0 -1 -1 -1 0 0 0 0 0 0 -1 0 }{PSTYLE "Maple Output" 0 11 1 
+{CSTYLE "" -1 -1 "" 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 }3 3 0 -1 -1 -1 0 
+0 0 0 0 0 -1 0 }}
+{SECT 0 {EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 686 "restart:\n\nN := 39
+99:\n\nS := Array(0..N, fill=0):\na := Array(0..N, fill=0):\n\n# Compu
+te t_2(n)\nfor u from 0 while u*(u+1) <= 2*N do\n    t := u*(u+1)/2;\n
+    for v from 0 while v*(v+1) <= 2*(N-t) do\n        j := t+v*(v+1)/2
+;\n        S[j] := S[j]+1;\n    end do;\nend do:\n\n# Compute S(n)\nfo
+r n from 2 to N do\n    S[n] := S[n]+S[n-2];\nend do:\n\n# Compute a(n
+)\nfor r from 0 while 3*r+2 <= N do\n    for j from 3*r+2 by 2*r+3 to \+
+N do\n        a[j] := a[j]+1;\n    end do;\nend do:\n\n# Compute D'(2,
+2,n)\nD22 := Array(0..N, fill=0):\nneg := []:\n\nfor n from 0 to N do
+\n    D22[n] := n+1-a[n]-S[n];\n    if D22[n] < 0 then\n        neg :=
+ [op(neg), [n,D22[n]]];\n    end if;\nend do:\n\nprint(neg);\nevalb(ne
+g = []);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#7\"" }}{PARA 11 "" 1 "" 
+{XPPMATH 20 "6#%%trueG" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 0 "" 
+}}}}{MARK "1 0 0" 0 }{VIEWOPTS 1 1 0 1 1 1803 1 1 1 1 }{PAGENUMBERS 0 
+1 2 33 1 1 }
